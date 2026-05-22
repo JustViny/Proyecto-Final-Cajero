@@ -1,0 +1,117 @@
+/* ── Base ── */
+.root-container {
+    -fx-background-color: #F0F4F8;
+    -fx-min-width: 800px;
+    -fx-min-height: 600px;
+    -fx-padding: 40px;
+}
+
+/* ── Card ── */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 4);
+    -fx-padding: 36px 40px;
+    -fx-min-width: 320px;
+}
+
+/* ── Tipografía ── */
+.icon-label {
+    -fx-font-size: 40px;
+}
+
+.title-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A202C;
+}
+
+.subtitle-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #718096;
+}
+
+/* ── Inputs ── */
+.pin-field {
+    -fx-font-size: 16px;
+    -fx-padding: 10px 14px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: #CBD5E0;
+    -fx-border-width: 1.5px;
+    -fx-background-color: #F7FAFC;
+}
+
+.pin-field:focused {
+    -fx-border-color: #4A90D9;
+    -fx-background-color: white;
+}
+
+/* ── Botones ── */
+.primary-btn {
+    -fx-background-color: #2B6CB0;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 28px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #2C5282;
+}
+
+.secondary-btn {
+    -fx-background-color: #EDF2F7;
+    -fx-text-fill: #4A5568;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.secondary-btn:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+.menu-btn {
+    -fx-background-color: #EBF4FF;
+    -fx-text-fill: #2B6CB0;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 0px;
+    -fx-min-width: 240px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.menu-btn:hover {
+    -fx-background-color: #BEE3F8;
+}
+
+.danger-btn {
+    -fx-background-color: #FFF5F5;
+    -fx-text-fill: #C53030;
+}
+
+.danger-btn:hover {
+    -fx-background-color: #FED7D7;
+}
+
+/* ── Mensajes ── */
+.error-label {
+    -fx-text-fill: #C53030;
+    -fx-font-size: 12px;
+    -fx-text-alignment: center;
+}
+
+.result-label {
+    -fx-text-fill: #276749;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+}

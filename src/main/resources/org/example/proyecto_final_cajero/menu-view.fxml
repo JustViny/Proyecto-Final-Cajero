@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.proyecto_final_cajero.Controller.MenuController"
+      styleClass="root-container"
+      alignment="CENTER"
+      spacing="20">
+
+    <VBox styleClass="card" alignment="CENTER" spacing="16">
+
+        <Label text="🏦" styleClass="icon-label"/>
+        <Label fx:id="bienvenidaLabel"
+               styleClass="title-label"
+               text="Bienvenido"/>
+        <Label text="¿Qué desea realizar hoy?"
+               styleClass="subtitle-label"/>
+
+        <VBox spacing="10" alignment="CENTER">
+            <Button text="💰  Consultar Saldo"
+                    styleClass="menu-btn"
+                    onAction="#handleConsultarSaldo"/>
+            <Button text="💸  Retirar Dinero"
+                    styleClass="menu-btn"
+                    onAction="#handleRetiro"/>
+            <Button text="📥  Depositar Dinero"
+                    styleClass="menu-btn"
+                    onAction="#handleDeposito"/>
+            <Button text="🚪  Cerrar Sesión"
+                    styleClass="menu-btn, danger-btn"
+                    onAction="#handleSalir"/>
+        </VBox>
+    </VBox>
+</VBox>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.proyecto_final_cajero.Controller.TransaccionController"
+      styleClass="root-container"
+      alignment="CENTER"
+      spacing="20">
+
+    <VBox styleClass="card" alignment="CENTER" spacing="16">
+
+        <Label text="🏦" styleClass="icon-label"/>
+        <Label fx:id="tituloLabel"
+               styleClass="title-label"
+               text="Transacción"/>
+
+        <TextField fx:id="montoField"
+                   promptText="Ingrese monto"
+                   styleClass="pin-field"
+                   maxWidth="220"/>
+
+        <Label fx:id="resultadoLabel"
+               styleClass="result-label"
+               text=""
+               wrapText="true"
+               maxWidth="220"/>
+
+        <HBox spacing="10" alignment="CENTER">
+            <Button fx:id="ejecutarBtn"
+                    text="Ejecutar"
+                    styleClass="primary-btn"
+                    onAction="#handleEjecutar"/>
+            <Button text="← Regresar"
+                    styleClass="secondary-btn"
+                    onAction="#handleRegresar"/>
+        </HBox>
+    </VBox>
+</VBox>

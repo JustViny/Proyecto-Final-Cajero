@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.proyecto_final_cajero.Controller.LoginController"
+      styleClass="root-container"
+      alignment="CENTER"
+      spacing="20">
+
+    <VBox styleClass="card" alignment="CENTER" spacing="16">
+
+        <Label text="🏦" styleClass="icon-label"/>
+        <Label text="Cajero Automático" styleClass="title-label"/>
+        <Label text="Ingrese su PIN para continuar" styleClass="subtitle-label"/>
+
+        <PasswordField fx:id="pinField"
+                       promptText="● ● ● ●"
+                       styleClass="pin-field"
+                       maxWidth="220"
+                       onAction="#handleLogin"/>
+
+        <Label fx:id="mensajeLabel"
+               styleClass="error-label"
+               text=""
+               wrapText="true"
+               maxWidth="220"/>
+
+        <Button text="Ingresar"
+                styleClass="primary-btn"
+                onAction="#handleLogin"
+                defaultButton="true"/>
+    </VBox>
+</VBox>
