@@ -5,12 +5,15 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import org.example.proyecto_final_cajero.MainApp;
+import org.example.proyecto_final_cajero.Model.SesionAdmin;
 import org.example.proyecto_final_cajero.Model.SesionUsuario;
 
 public class LoginController {
 
+    @FXML private TextField usuarioAdminField;
     @FXML private PasswordField pinField;
     @FXML private Label mensajeLabel;
 
@@ -20,8 +23,21 @@ public class LoginController {
     @FXML
     private void handleLogin() {
         String pin = pinField.getText();
-        SesionUsuario sesion = SesionUsuario.getInstancia();
+        String usuarioAdmin = usuarioAdminField.getText().trim();
 
+        // ── Acceso admin: requiere usuario + password ──
+        if (!usuarioAdmin.isEmpty()) {
+            if (SesionAdmin.getInstancia().login(usuarioAdmin, pin)) {
+                abrirAdmin();
+            } else {
+                pinField.clear();
+                mensajeLabel.setText("Credenciales de administrador incorrectas.");
+            }
+            return;
+        }
+
+        // ── Acceso usuario normal: solo PIN ──
+        SesionUsuario sesion = SesionUsuario.getInstancia();
         if (sesion.login(pin)) {
             abrirMenu();
         } else {
@@ -38,14 +54,24 @@ public class LoginController {
 
     private void abrirMenu() {
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    MainApp.class.getResource("menu-view.fxml")
-            );
+            FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("login-view.fxml"));
             Stage stage = (Stage) pinField.getScene().getWindow();
-            stage.setScene(new Scene(loader.load(),800,600));
+            stage.setScene(new Scene(loader.load(), 800, 600));
             stage.setTitle("Cajero - Menú Principal");
         } catch (Exception e) {
             mensajeLabel.setText("Error al cargar el menú.");
+            e.printStackTrace();
+        }
+    }
+
+    private void abrirAdmin() {
+        try {
+            FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("admin-view.fxml"));
+            Stage stage = (Stage) pinField.getScene().getWindow();
+            stage.setScene(new Scene(loader.load(), 1000, 680));
+            stage.setTitle("Cajero - Panel de Administración");
+        } catch (Exception e) {
+            mensajeLabel.setText("Error al cargar el panel admin.");
             e.printStackTrace();
         }
     }

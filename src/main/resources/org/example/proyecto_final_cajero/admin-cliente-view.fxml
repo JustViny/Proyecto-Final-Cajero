@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.proyecto_final_cajero.Controller.AdminClienteController"
+      styleClass="root-container"
+      alignment="CENTER"
+      spacing="20">
+
+    <VBox styleClass="card" alignment="CENTER" spacing="14">
+
+        <Label text="👤" styleClass="icon-label"/>
+        <Label fx:id="tituloLabel" text="Cliente" styleClass="title-label"/>
+
+        <GridPane hgap="12" vgap="10" alignment="CENTER">
+            <Label text="PIN:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+            <TextField fx:id="pinField" promptText="Ej: 1234"
+                       styleClass="pin-field"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"
+                       prefWidth="160"/>
+
+            <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label"/>
+            <TextField fx:id="nombreField" promptText="Nombre completo"
+                       styleClass="pin-field"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"
+                       prefWidth="160"/>
+
+            <Label text="Saldo:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label"/>
+            <TextField fx:id="saldoField" promptText="0.00"
+                       styleClass="pin-field"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"
+                       prefWidth="160"/>
+        </GridPane>
+
+        <Label fx:id="mensajeLabel" styleClass="error-label" text="" wrapText="true" maxWidth="280"/>
+
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="💾 Guardar" styleClass="primary-btn" onAction="#handleGuardar"/>
+            <Button text="Cancelar" styleClass="secondary-btn" onAction="#handleCancelar"/>
+        </HBox>
+    </VBox>
+</VBox>

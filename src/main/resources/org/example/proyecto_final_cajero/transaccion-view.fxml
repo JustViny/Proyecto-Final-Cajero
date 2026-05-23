@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
 
-<VBox xmlns="http://javafx.com/javafx"
+<HBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="org.example.proyecto_final_cajero.Controller.TransaccionController"
       styleClass="root-container"
       alignment="CENTER"
-      spacing="20">
+      spacing="32">
 
-    <VBox styleClass="card" alignment="CENTER" spacing="16">
+    <!-- ── Panel izquierdo: operación ── -->
+    <VBox styleClass="card" alignment="CENTER" spacing="16" prefWidth="300">
 
         <Label text="🏦" styleClass="icon-label"/>
-        <Label fx:id="tituloLabel"
-               styleClass="title-label"
-               text="Transacción"/>
+        <Label fx:id="tituloLabel" styleClass="title-label" text="Transacción"/>
 
         <TextField fx:id="montoField"
                    promptText="Ingrese monto"
@@ -37,4 +37,14 @@
                     onAction="#handleRegresar"/>
         </HBox>
     </VBox>
-</VBox>
+
+    <!-- ── Panel derecho: chart de historial ── -->
+    <VBox styleClass="card" alignment="CENTER" spacing="10" prefWidth="380">
+        <Label fx:id="chartTituloLabel" text="Mis movimientos" styleClass="subtitle-label"/>
+        <PieChart fx:id="pieChart"
+                  animated="true"
+                  labelsVisible="true"
+                  prefHeight="280"/>
+    </VBox>
+
+</HBox>

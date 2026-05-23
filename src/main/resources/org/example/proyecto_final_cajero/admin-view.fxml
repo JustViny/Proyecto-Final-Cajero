@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.proyecto_final_cajero.Controller.AdminController"
+            styleClass="admin-root">
+
+    <!-- ── TOP BAR ── -->
+    <top>
+        <HBox styleClass="admin-topbar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="🏦 Panel de Administración" styleClass="admin-topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="⟳ Refrescar" styleClass="admin-btn-secondary" onAction="#handleRefrescar"/>
+            <Button text="🚪 Salir" styleClass="admin-btn-danger" onAction="#handleSalir"/>
+        </HBox>
+    </top>
+
+    <!-- ── CENTER ── -->
+    <center>
+        <SplitPane dividerPositions="0.55" styleClass="admin-split">
+
+            <!-- ── LADO IZQUIERDO: Tabla + Acciones ── -->
+            <VBox spacing="12" styleClass="admin-panel">
+
+                <!-- Resumen cards -->
+                <HBox spacing="12">
+                    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                        <Label text="CLIENTES" styleClass="stat-card-title"/>
+                        <Label fx:id="totalClientesLabel" text="0" styleClass="stat-card-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                        <Label text="SALDO TOTAL" styleClass="stat-card-title"/>
+                        <Label fx:id="saldoTotalLabel" text="0.00" styleClass="stat-card-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                        <Label text="PROMEDIO" styleClass="stat-card-title"/>
+                        <Label fx:id="saldoPromedioLabel" text="0.00" styleClass="stat-card-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Tabla -->
+                <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS" styleClass="admin-table">
+                    <columns>
+                        <TableColumn fx:id="colPin" text="PIN" prefWidth="90"/>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="180"/>
+                        <TableColumn fx:id="colSaldo" text="Saldo" prefWidth="120"/>
+                    </columns>
+                    <placeholder><Label text="No hay clientes registrados."/></placeholder>
+                </TableView>
+
+                <!-- Botones CRUD -->
+                <HBox spacing="8" alignment="CENTER">
+                    <Button text="➕ Nuevo" styleClass="admin-btn-success" onAction="#handleNuevoCliente"/>
+                    <Button text="✏️ Editar" styleClass="admin-btn-primary" onAction="#handleEditarCliente"/>
+                    <Button text="💰 Saldo" styleClass="admin-btn-warning" onAction="#handleModificarSaldo"/>
+                    <Button text="🗑 Eliminar" styleClass="admin-btn-danger" onAction="#handleEliminarCliente"/>
+                </HBox>
+            </VBox>
+
+            <!-- ── LADO DERECHO: Chart ── -->
+            <VBox spacing="8" styleClass="admin-panel" alignment="CENTER">
+                <Label text="Saldo por Cliente" styleClass="admin-chart-title"/>
+                <BarChart fx:id="barChart" VBox.vgrow="ALWAYS"
+                          animated="true"
+                          styleClass="admin-bar-chart">
+                    <xAxis>
+                        <CategoryAxis label="Cliente"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Saldo ($)"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+        </SplitPane>
+    </center>
+
+</BorderPane>

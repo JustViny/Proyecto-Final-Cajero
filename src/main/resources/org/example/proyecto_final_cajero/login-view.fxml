@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
@@ -32,5 +31,15 @@
                 styleClass="primary-btn"
                 onAction="#handleLogin"
                 defaultButton="true"/>
+
+        <Separator maxWidth="220"/>
+
+        <Label text="Acceso Administrador" styleClass="subtitle-label"/>
+
+        <TextField fx:id="usuarioAdminField"
+                   promptText="Usuario admin"
+                   styleClass="pin-field"
+                   maxWidth="220"/>
+
     </VBox>
 </VBox>
