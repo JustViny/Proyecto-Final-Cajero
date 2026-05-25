@@ -2,6 +2,9 @@ package org.example.proyecto_final_cajero.Model;
 
 import java.time.LocalDateTime;
 
+/**
+ * Transacciones hechas por el cajero
+ */
 public class ModeloTransaccion {
     private int id;
     private String tipo;

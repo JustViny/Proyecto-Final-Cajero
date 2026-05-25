@@ -4,6 +4,10 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+/**
+ * Conecta el codigo con PostgreSQL
+ */
+
 public class MySQL_Conexion {
 
     private static MySQL_Conexion instancia;
@@ -16,12 +20,14 @@ public class MySQL_Conexion {
     private MySQL_Conexion() {
         try {
             conexion = DriverManager.getConnection(URL, USUARIO, PASSWORD);
-            System.out.println("Conexión exitosa a PostgreSQL.");
         } catch (SQLException e) {
             System.err.println("Error al conectar: " + e.getMessage());
         }
     }
 
+    /**
+     * instancia única.
+     */
     public static MySQL_Conexion getInstancia() {
         if (instancia == null) {
             instancia = new MySQL_Conexion();
@@ -29,6 +35,9 @@ public class MySQL_Conexion {
         return instancia;
     }
 
+    /**
+     * conexión activa.
+     */
     public Connection getConexion() {
         try {
             if (conexion == null || conexion.isClosed()) {
@@ -38,15 +47,5 @@ public class MySQL_Conexion {
             System.err.println("Error al reconectar: " + e.getMessage());
         }
         return conexion;
-    }
-
-    public void cerrar() {
-        try {
-            if (conexion != null && !conexion.isClosed()) {
-                conexion.close();
-            }
-        } catch (SQLException e) {
-            System.err.println("Error al cerrar conexión: " + e.getMessage());
-        }
     }
 }

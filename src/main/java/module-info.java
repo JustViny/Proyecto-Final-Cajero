@@ -10,4 +10,6 @@ module org.example.proyecto_final_cajero {
     exports org.example.proyecto_final_cajero.Model;
     exports org.example.proyecto_final_cajero.Model.Strategy;
     exports org.example.proyecto_final_cajero.Model.DAO;
+    exports org.example.proyecto_final_cajero.Model.Singleton;
+    exports org.example.proyecto_final_cajero.Model.Factory;
 }

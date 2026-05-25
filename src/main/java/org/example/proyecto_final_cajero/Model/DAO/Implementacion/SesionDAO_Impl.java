@@ -3,8 +3,11 @@ package org.example.proyecto_final_cajero.Model.DAO.Implementacion;
 import org.example.proyecto_final_cajero.Model.DAO.ClienteDAO;
 import org.example.proyecto_final_cajero.Model.DAO.SesionDAO;
 import org.example.proyecto_final_cajero.Model.DAO.Util.MySQL_Conexion;
-
 import java.sql.*;
+
+/**
+ * aqui se implemeta lo de la clase SesionDAO - registro de sesiones
+ */
 
 public class SesionDAO_Impl implements SesionDAO {
 

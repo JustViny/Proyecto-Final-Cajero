@@ -3,8 +3,10 @@ package org.example.proyecto_final_cajero.Model.Strategy;
 import org.example.proyecto_final_cajero.Model.ModeloCliente;
 import org.example.proyecto_final_cajero.Model.DAO.TransaccionDAO;
 
+/**
+ * consultar saldo.
+ */
 public class StrategyConsultarSaldo implements StrategyTransaccion {
-
     private final TransaccionDAO transaccionDAO;
     private String resultado;
 
@@ -18,5 +20,7 @@ public class StrategyConsultarSaldo implements StrategyTransaccion {
         transaccionDAO.registrar(cliente.getPin(), "CONSULTA", 0.0);
     }
 
-    public String getResultado() { return resultado; }
+    @Override public String getResultado() { return resultado; }
+    @Override public boolean esExitosa() { return false; } // No genera ticket
+    @Override public String getDetalleTicket() { return ""; }
 }

@@ -10,6 +10,9 @@ import javafx.stage.Stage;
 import org.example.proyecto_final_cajero.MainApp;
 import org.example.proyecto_final_cajero.Model.SesionAdmin;
 import org.example.proyecto_final_cajero.Model.SesionUsuario;
+import org.example.proyecto_final_cajero.Model.Singleton.SeguridadUtil;
+import org.example.proyecto_final_cajero.Model.Singleton.SesionUsuario;
+import org.example.proyecto_final_cajero.Model.Singleton.SesionAdmin;
 
 public class LoginController {
 
@@ -20,14 +23,22 @@ public class LoginController {
     private int intentos = 0;
     private static final int MAX_INTENTOS = 3;
 
+    /**
+     * Encripta el Pin del usuario
+     */
     @FXML
     private void handleLogin() {
-        String pin = pinField.getText();
+
+        /**
+         * Encripta el PIN del usuario
+         */
+        String pinLimpio = pinField.getText();
+        String pinEncriptado = SeguridadUtil.getInstancia().encriptarSHA(pinLimpio);
         String usuarioAdmin = usuarioAdminField.getText().trim();
 
         // ── Acceso admin: requiere usuario + password ──
         if (!usuarioAdmin.isEmpty()) {
-            if (SesionAdmin.getInstancia().login(usuarioAdmin, pin)) {
+            if (SesionAdmin.getInstancia().login(usuarioAdmin, pinLimpio)) {
                 abrirAdmin();
             } else {
                 pinField.clear();
@@ -38,13 +49,13 @@ public class LoginController {
 
         // ── Acceso usuario normal: solo PIN ──
         SesionUsuario sesion = SesionUsuario.getInstancia();
-        if (sesion.login(pin)) {
+        if (sesion.login(pinEncriptado)) {
             abrirMenu();
         } else {
             intentos++;
             pinField.clear();
             if (intentos >= MAX_INTENTOS) {
-                mensajeLabel.setText("Demasiados intentos. Aplicación bloqueada.");
+                mensajeLabel.setText("Demasiados intentos, la Aplicación a sido bloqueada.");
                 pinField.setDisable(true);
             } else {
                 mensajeLabel.setText("PIN incorrecto. Intento " + intentos + " de " + MAX_INTENTOS);

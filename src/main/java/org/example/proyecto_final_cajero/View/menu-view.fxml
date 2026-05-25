@@ -19,18 +19,21 @@
                styleClass="subtitle-label"/>
 
         <VBox spacing="10" alignment="CENTER">
-            <Button text="💰  Consultar Saldo"
+            <Button text="Consultar Saldo"
                     styleClass="menu-btn"
                     onAction="#handleConsultarSaldo"/>
-            <Button text="💸  Retirar Dinero"
+            <Button text="Retirar Dinero"
                     styleClass="menu-btn"
                     onAction="#handleRetiro"/>
-            <Button text="📥  Depositar Dinero"
+            <Button text="Depositar Dinero"
                     styleClass="menu-btn"
                     onAction="#handleDeposito"/>
-            <Button text="🚪  Cerrar Sesión"
+            <Button text="Cerrar Sesión"
                     styleClass="menu-btn, danger-btn"
                     onAction="#handleSalir"/>
+            <Button text="Transferir Dinero"
+                    styleClass="menu-btn"
+                    onAction="#handleTransferencia"/>
         </VBox>
     </VBox>
 </VBox>

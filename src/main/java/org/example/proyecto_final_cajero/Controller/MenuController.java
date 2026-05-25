@@ -1,5 +1,6 @@
 package org.example.proyecto_final_cajero.Controller;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -26,6 +27,9 @@ public class MenuController {
 
     @FXML
     private void handleDeposito() { abrirTransaccion("DEPOSITO"); }
+
+    @FXML
+    private void handleTransfrerencia() {abrirTransaccion("TRANSFERENCIA"); }
 
     @FXML
     private void handleSalir() {
@@ -57,4 +61,5 @@ public class MenuController {
             e.printStackTrace();
         }
     }
+
 }

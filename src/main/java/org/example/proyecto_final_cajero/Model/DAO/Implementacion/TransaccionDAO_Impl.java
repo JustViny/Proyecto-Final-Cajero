@@ -7,6 +7,10 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * aqui se implemeta lo de la clase TransaccionDAO - acciones del usuario en el cajero
+ */
+
 public class TransaccionDAO_Impl implements TransaccionDAO {
 
     private final Connection conexion;

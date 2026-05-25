@@ -55,7 +55,7 @@ public class AdminController {
     }
 
     private void cargarDatos() {
-        List<ModeloCliente> lista = SesionAdmin.getInstancia().getAdminDAO().obtenerTodosClientes();
+        List<ModeloCliente> lista = SesionAdmin.getInstancia().getAdminDAO().obtenerTodos();
         clientes = FXCollections.observableArrayList(lista);
         tablaClientes.setItems(clientes);
         actualizarChart();

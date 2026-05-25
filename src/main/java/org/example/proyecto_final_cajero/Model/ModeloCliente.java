@@ -1,5 +1,8 @@
 package org.example.proyecto_final_cajero.Model;
 
+/**
+ * Clientes del banco
+ */
 public class ModeloCliente {
     private String pin;
     private String nombre;

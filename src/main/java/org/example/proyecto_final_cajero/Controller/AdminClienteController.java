@@ -6,6 +6,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import org.example.proyecto_final_cajero.Model.ModeloCliente;
 import org.example.proyecto_final_cajero.Model.SesionAdmin;
+import org.example.proyecto_final_cajero.Model.Singleton.SeguridadUtil;
 
 public class AdminClienteController {
 
@@ -36,7 +37,12 @@ public class AdminClienteController {
 
     @FXML
     private void handleGuardar() {
-        String pin = pinField.getText().trim();
+
+        /**
+         * encriptacion de pin para la base de datos
+         */
+        String pinPlano = pinField.getText();
+        String pin = SeguridadUtil.getInstancia().encriptarSHA(pinPlano);
         String nombre = nombreField.getText().trim();
         String saldoStr = saldoField.getText().trim().replace(",", ".");
 

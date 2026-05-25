@@ -9,6 +9,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Aqui se implementa de operaciones del administrador.
+ */
 public class AdminDAO_Impl implements AdminDAO {
 
     private final Connection conexion;
@@ -17,7 +20,6 @@ public class AdminDAO_Impl implements AdminDAO {
         this.conexion = MySQL_Conexion.getInstancia().getConexion();
     }
 
-    // ── Auth ──
     @Override
     public ModeloAdmin buscarPorCredenciales(String usuario, String password) {
         String sql = "SELECT id, usuario, nombre FROM admins WHERE usuario = ? AND password = ?";
@@ -26,35 +28,22 @@ public class AdminDAO_Impl implements AdminDAO {
             ps.setString(2, password);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                return new ModeloAdmin(
-                        rs.getInt("id"),
-                        rs.getString("usuario"),
-                        rs.getString("nombre")
-                );
+                return new ModeloAdmin(rs.getInt("id"), rs.getString("usuario"), rs.getString("nombre"));
             }
-        } catch (SQLException e) {
-            System.err.println("Error al autenticar admin: " + e.getMessage());
-        }
+        } catch (SQLException e) { e.printStackTrace(); }
         return null;
     }
 
-    // ── CRUD Clientes ──
     @Override
-    public List<ModeloCliente> obtenerTodosClientes() {
+    public List<ModeloCliente> obtenerTodos() {
         List<ModeloCliente> lista = new ArrayList<>();
         String sql = "SELECT pin, nombre, saldo FROM clientes ORDER BY nombre";
         try (PreparedStatement ps = conexion.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                lista.add(new ModeloCliente(
-                        rs.getString("pin"),
-                        rs.getString("nombre"),
-                        rs.getDouble("saldo")
-                ));
+                lista.add(new ModeloCliente(rs.getString("pin"), rs.getString("nombre"), rs.getDouble("saldo")));
             }
-        } catch (SQLException e) {
-            System.err.println("Error al obtener clientes: " + e.getMessage());
-        }
+        } catch (SQLException e) { e.printStackTrace(); }
         return lista;
     }
 
@@ -67,28 +56,20 @@ public class AdminDAO_Impl implements AdminDAO {
             ps.setDouble(3, saldoInicial);
             ps.executeUpdate();
             return true;
-        } catch (SQLException e) {
-            System.err.println("Error al crear cliente: " + e.getMessage());
-            return false;
-        }
+        } catch (SQLException e) { return false; }
     }
 
     @Override
     public boolean eliminarCliente(String pin) {
-        String sqlTx = "DELETE FROM transacciones WHERE cliente_id = (SELECT id FROM clientes WHERE pin = ?)";
-        String sqlCl = "DELETE FROM clientes WHERE pin = ?";
         try {
-            PreparedStatement psTx = conexion.prepareStatement(sqlTx);
+            PreparedStatement psTx = conexion.prepareStatement("DELETE FROM transacciones WHERE cliente_id = (SELECT id FROM clientes WHERE pin = ?)");
             psTx.setString(1, pin);
             psTx.executeUpdate();
 
-            PreparedStatement psCl = conexion.prepareStatement(sqlCl);
+            PreparedStatement psCl = conexion.prepareStatement("DELETE FROM clientes WHERE pin = ?");
             psCl.setString(1, pin);
             return psCl.executeUpdate() > 0;
-        } catch (SQLException e) {
-            System.err.println("Error al eliminar cliente: " + e.getMessage());
-            return false;
-        }
+        } catch (SQLException e) { return false; }
     }
 
     @Override
@@ -99,10 +80,7 @@ public class AdminDAO_Impl implements AdminDAO {
             ps.setString(2, nuevoNombre);
             ps.setString(3, pinOriginal);
             return ps.executeUpdate() > 0;
-        } catch (SQLException e) {
-            System.err.println("Error al actualizar cliente: " + e.getMessage());
-            return false;
-        }
+        } catch (SQLException e) { return false; }
     }
 
     @Override
@@ -112,9 +90,6 @@ public class AdminDAO_Impl implements AdminDAO {
             ps.setDouble(1, nuevoSaldo);
             ps.setString(2, pin);
             return ps.executeUpdate() > 0;
-        } catch (SQLException e) {
-            System.err.println("Error al actualizar saldo: " + e.getMessage());
-            return false;
-        }
+        } catch (SQLException e) { return false; }
     }
 }
