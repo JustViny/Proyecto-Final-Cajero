@@ -1,7 +1,6 @@
 package org.example.proyecto_final_cajero.Model.DAO;
 
 import org.example.proyecto_final_cajero.Model.ModeloCliente;
-
 import java.util.List;
 import java.util.Optional;
 

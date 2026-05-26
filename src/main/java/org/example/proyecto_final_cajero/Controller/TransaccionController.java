@@ -167,7 +167,7 @@ public class TransaccionController {
                     return;
                 }
             }
-
+             // Aqui se manda llamar el factory+strategy
             StrategyTransaccion estrategia = TransaccionFactory.crearEstrategia(
                     tipo, monto, pinDestino,
                     sesion.getClienteDAO(),

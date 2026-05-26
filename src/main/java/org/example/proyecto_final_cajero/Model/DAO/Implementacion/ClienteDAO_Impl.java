@@ -108,12 +108,13 @@ public class ClienteDAO_Impl implements ClienteDAO {
      */
     @Override
     public String crear(String nombre, String pin) {
-        String sqlProc = "CALL insertar_cliente(?, ?, 0.00)";
+        String sqlInsert = "INSERT INTO clientes (numero_cuenta, pin, nombre, saldo) " +
+                "VALUES (generar_numero_cuenta(), ?, ?, 0.00)";
         String sqlBuscar = "SELECT numero_cuenta FROM clientes WHERE pin = ?";
         try {
-            try (PreparedStatement ps = conexion.prepareStatement(sqlProc)) {
-                ps.setString(1, nombre);
-                ps.setString(2, pin);
+            try (PreparedStatement ps = conexion.prepareStatement(sqlInsert)) {
+                ps.setString(1, pin);
+                ps.setString(2, nombre);
                 ps.execute();
             }
             try (PreparedStatement ps = conexion.prepareStatement(sqlBuscar)) {
