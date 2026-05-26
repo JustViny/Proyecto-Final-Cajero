@@ -53,7 +53,7 @@
                     styleClass="menu-btn"
                     onAction="#handleCrearCuenta"/>
 
-            <Button text="Recuperar Número de Cuenta"
+            <Button text="¿Olvidaste tu PIN?"
                     styleClass="menu-btn"
                     onAction="#handleRecuperar"/>
         </VBox>

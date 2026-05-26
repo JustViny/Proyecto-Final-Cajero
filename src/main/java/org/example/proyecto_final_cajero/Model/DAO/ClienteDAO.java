@@ -76,4 +76,13 @@ public interface ClienteDAO extends GenericDAO<ModeloCliente, String> {
      * @return {@code Optional} con el cliente, o vacío si no existe
      */
     Optional<ModeloCliente> buscarPorNumeroCuenta(String numeroCuenta);
+
+    /**
+     * Actualiza el PIN de un cliente identificado por su número de cuenta.
+     *
+     * @param numeroCuenta número de cuenta de 7 dígitos
+     * @param nuevoPin     nuevo PIN cifrado con SHA-256
+     * @return {@code true} si se actualizó correctamente
+     */
+    boolean actualizarPin(String numeroCuenta, String nuevoPin);
 }

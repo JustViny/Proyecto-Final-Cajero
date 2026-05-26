@@ -9,7 +9,7 @@ import java.util.Optional;
 
 /**
  * Implementación JDBC de {@link ClienteDAO}.
- * Gestiona la persistencia de clientes en PostgreSQL.
+ * Gestiona la persistencia de clientes en MySQL.
  */
 public class ClienteDAO_Impl implements ClienteDAO {
 
@@ -33,7 +33,7 @@ public class ClienteDAO_Impl implements ClienteDAO {
             ResultSet rs = ps.executeQuery();
             if (rs.next()) return mapear(rs);
         } catch (SQLException e) {
-            System.err.println(e.getMessage());
+            System.err.println("[ClienteDAO] Error al buscar cliente: " + e.getMessage());
         }
         return null;
     }
@@ -52,7 +52,7 @@ public class ClienteDAO_Impl implements ClienteDAO {
             ps.setString(2, pin);
             ps.executeUpdate();
         } catch (SQLException e) {
-            System.err.println(e.getMessage());
+            System.err.println("[ClienteDAO] Error al actualizar saldo: " + e.getMessage());
         }
     }
 
@@ -81,25 +81,26 @@ public class ClienteDAO_Impl implements ClienteDAO {
                 ps.executeUpdate();
             }
             conexion.commit();
+            System.out.println("[ClienteDAO] Transferencia atómica completada.");
         } catch (SQLException e) {
-            System.err.println(e.getMessage());
+            System.err.println("[ClienteDAO] Error en transferencia, haciendo rollback: " + e.getMessage());
             try {
                 conexion.rollback();
             } catch (SQLException ex) {
-                System.err.println(ex.getMessage());
+                System.err.println("[ClienteDAO] Error en rollback: " + ex.getMessage());
             }
         } finally {
             try {
                 conexion.setAutoCommit(true);
             } catch (SQLException e) {
-                System.err.println(e.getMessage());
+                System.err.println("[ClienteDAO] Error al restaurar autoCommit: " + e.getMessage());
             }
         }
     }
 
     /**
-     * Crea una cuenta nueva. El número de cuenta es generado por la función
-     * {@code generar_numero_cuenta()} de PostgreSQL.
+     * Crea una cuenta nueva usando el procedimiento almacenado {@code insertar_cliente}.
+     * El número de cuenta es generado aleatoriamente y verificado como único.
      *
      * @param nombre nombre del titular
      * @param pin    PIN cifrado con SHA-256
@@ -107,22 +108,27 @@ public class ClienteDAO_Impl implements ClienteDAO {
      */
     @Override
     public String crear(String nombre, String pin) {
-        String sql = "INSERT INTO clientes (numero_cuenta, nombre, pin, saldo) " +
-                "VALUES (generar_numero_cuenta(), ?, ?, 0.00) RETURNING numero_cuenta";
-        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-            ps.setString(1, nombre);
-            ps.setString(2, pin);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) return rs.getString("numero_cuenta");
+        String sqlProc = "CALL insertar_cliente(?, ?, 0.00)";
+        String sqlBuscar = "SELECT numero_cuenta FROM clientes WHERE pin = ?";
+        try {
+            try (PreparedStatement ps = conexion.prepareStatement(sqlProc)) {
+                ps.setString(1, nombre);
+                ps.setString(2, pin);
+                ps.execute();
+            }
+            try (PreparedStatement ps = conexion.prepareStatement(sqlBuscar)) {
+                ps.setString(1, pin);
+                ResultSet rs = ps.executeQuery();
+                if (rs.next()) return rs.getString("numero_cuenta");
+            }
         } catch (SQLException e) {
-            System.err.println(e.getMessage());
+            System.err.println("[ClienteDAO] Error al crear cliente: " + e.getMessage());
         }
         return null;
     }
 
     /**
      * Busca un cliente por nombre exacto.
-     * Retorna {@link Optional} para evitar retornos nulos.
      *
      * @param nombre nombre del titular
      * @return {@code Optional} con el cliente, o vacío si no existe
@@ -135,7 +141,7 @@ public class ClienteDAO_Impl implements ClienteDAO {
             ResultSet rs = ps.executeQuery();
             if (rs.next()) return Optional.of(mapear(rs));
         } catch (SQLException e) {
-            System.err.println(e.getMessage());
+            System.err.println("[ClienteDAO] Error al buscar por nombre: " + e.getMessage());
         }
         return Optional.empty();
     }
@@ -156,7 +162,26 @@ public class ClienteDAO_Impl implements ClienteDAO {
             ResultSet rs = ps.executeQuery();
             if (rs.next()) return Optional.of(mapear(rs));
         } catch (SQLException e) {
-            System.err.println(e.getMessage());
+            System.err.println("[ClienteDAO] Error al buscar por número de cuenta: " + e.getMessage());
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Busca un cliente solo por número de cuenta, sin verificar PIN.
+     *
+     * @param numeroCuenta número de cuenta de 7 dígitos
+     * @return {@code Optional} con el cliente, o vacío si no existe
+     */
+    @Override
+    public Optional<ModeloCliente> buscarPorNumeroCuenta(String numeroCuenta) {
+        String sql = "SELECT * FROM clientes WHERE numero_cuenta = ?";
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, numeroCuenta);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) return Optional.of(mapear(rs));
+        } catch (SQLException e) {
+            System.err.println("[ClienteDAO] Error al buscar por número de cuenta: " + e.getMessage());
         }
         return Optional.empty();
     }
@@ -164,8 +189,8 @@ public class ClienteDAO_Impl implements ClienteDAO {
     /**
      * Mapea un {@link ResultSet} a un objeto {@link ModeloCliente}.
      *
-     * @param rs resultado de la consulta SQL posicionado en una fila
-     * @return instancia de {@link ModeloCliente} con los datos de la fila
+     * @param rs resultado de la consulta posicionado en una fila
+     * @return instancia de {@link ModeloCliente}
      * @throws SQLException si ocurre un error al leer el ResultSet
      */
     private ModeloCliente mapear(ResultSet rs) throws SQLException {
@@ -178,20 +203,22 @@ public class ClienteDAO_Impl implements ClienteDAO {
     }
 
     /**
-     * Busca un cliente solo por número de cuenta, sin verificar PIN.
+     * Actualiza el PIN de un cliente identificado por su número de cuenta.
      *
      * @param numeroCuenta número de cuenta de 7 dígitos
-     * @return {@code Optional} con el cliente, o vacío si no existe
+     * @param nuevoPin     nuevo PIN cifrado con SHA-256
+     * @return {@code true} si se actualizó correctamente
      */
-    public Optional<ModeloCliente> buscarPorNumeroCuenta(String numeroCuenta) {
-        String sql = "SELECT * FROM clientes WHERE numero_cuenta = ?";
+    @Override
+    public boolean actualizarPin(String numeroCuenta, String nuevoPin) {
+        String sql = "UPDATE clientes SET pin = ? WHERE numero_cuenta = ?";
         try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-            ps.setString(1, numeroCuenta);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) return Optional.of(mapear(rs));
+            ps.setString(1, nuevoPin);
+            ps.setString(2, numeroCuenta);
+            return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.err.println(e.getMessage());
+            System.err.println("[ClienteDAO] Error al actualizar PIN: " + e.getMessage());
+            return false;
         }
-        return Optional.empty();
     }
 }

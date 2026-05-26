@@ -7,55 +7,79 @@ import org.example.proyecto_final_cajero.Controller.Util.SceneManager;
 import org.example.proyecto_final_cajero.Model.DAO.ClienteDAO;
 import org.example.proyecto_final_cajero.Model.DAO.Implementacion.ClienteDAO_Impl;
 import org.example.proyecto_final_cajero.Model.ModeloCliente;
+import org.example.proyecto_final_cajero.Model.Singleton.SeguridadUtil;
 
 import java.util.Optional;
 
 /**
- * Controlador para la recuperación de información de cuenta.
+ * Controlador para el restablecimiento de PIN.
  *
- * <p>Permite al usuario verificar que su cuenta existe ingresando
- * su número de cuenta de 7 dígitos. Muestra el nombre del titular
- * como confirmación. Usa {@link Optional} para manejar el resultado
- * sin retornos nulos.</p>
+ * <p>Permite al usuario restablecer su PIN ingresando su número de cuenta,
+ * un nuevo PIN de 4 dígitos y su confirmación. Valida que la cuenta exista
+ * antes de actualizar. Usa {@link Optional} para manejar el resultado
+ * de la búsqueda sin retornos nulos.</p>
  */
 public class RecuperarController {
 
     @FXML
     private TextField numeroCuentaField;
     @FXML
+    private PasswordField pinNuevoField;
+    @FXML
+    private PasswordField pinConfirmarField;
+    @FXML
     private Label mensajeLabel;
 
     private final ClienteDAO clienteDAO = new ClienteDAO_Impl();
 
     /**
-     * Busca la cuenta por número de cuenta y muestra el nombre del titular.
-     * Usa {@link Optional} para manejar el caso de cuenta no encontrada.
+     * Valida los datos e intenta restablecer el PIN del cliente.
+     * Verifica que la cuenta exista, que el PIN sea de 4 dígitos
+     * y que ambas entradas coincidan antes de actualizar en BD.
      */
     @FXML
-    private void handleBuscar() {
+    private void handleRestablecer() {
         String numeroCuenta = numeroCuentaField.getText().trim();
+        String pinNuevo = pinNuevoField.getText().trim();
+        String pinConfirmar = pinConfirmarField.getText().trim();
+
         if (numeroCuenta.isEmpty()) {
             mostrarError("Ingresa tu número de cuenta.");
             return;
         }
+        if (!pinNuevo.matches("\\d{4}")) {
+            mostrarError("El PIN debe ser exactamente 4 dígitos numéricos.");
+            return;
+        }
+        if (!pinNuevo.equals(pinConfirmar)) {
+            mostrarError("Los PINs no coinciden.");
+            return;
+        }
 
-        Optional<ModeloCliente> resultado = clienteDAO.buscarPorNumeroCuenta(numeroCuenta);
+        // Verificar que la cuenta existe
+        Optional<ModeloCliente> cliente = clienteDAO.buscarPorNumeroCuenta(numeroCuenta);
+        if (cliente.isEmpty()) {
+            mostrarError("No se encontró ninguna cuenta con ese número.");
+            return;
+        }
 
-        if (resultado.isPresent()) {
-            ModeloCliente cliente = resultado.get();
+        // Actualizar PIN cifrado
+        String pinCifrado = SeguridadUtil.getInstancia().encriptarSHA(pinNuevo);
+        boolean ok = clienteDAO.actualizarPin(numeroCuenta, pinCifrado);
 
+        if (ok) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Cuenta encontrada");
-            alert.setHeaderText("Información de cuenta");
+            alert.setTitle("PIN restablecido");
+            alert.setHeaderText("¡PIN actualizado exitosamente!");
             alert.setContentText(
-                    "🏦 Número de cuenta: " + cliente.getNumeroCuenta() + "\n\n" +
-                            "👤 Titular: " + cliente.getNombre() + "\n\n" +
-                            "🔑 Usa tu PIN para iniciar sesión.\n" +
-                            "Si olvidaste tu PIN, contacta al administrador."
+                    "👤 Titular: " + cliente.get().getNombre() + "\n\n" +
+                            "🔑 Tu PIN ha sido actualizado.\n" +
+                            "Ya puedes iniciar sesión con tu nuevo PIN."
             );
             alert.showAndWait();
+            handleRegresar();
         } else {
-            mostrarError("No se encontró ninguna cuenta con ese número.");
+            mostrarError("Error al actualizar el PIN. Intenta de nuevo.");
         }
     }
 
