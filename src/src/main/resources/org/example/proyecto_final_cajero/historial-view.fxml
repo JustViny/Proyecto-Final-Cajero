@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.proyecto_final_cajero.Controller.HistorialController"
+            fitToWidth="true"
+            fitToHeight="true"
+            style="-fx-background-color: linear-gradient(to bottom right, #EBF4FF, #F0F4F8);">
+
+    <VBox alignment="CENTER" spacing="16"
+          style="-fx-padding: 24px; -fx-background-color: transparent;">
+
+        <VBox styleClass="card" alignment="CENTER" spacing="14">
+
+            <Label text="📋 Historial de Movimientos" styleClass="title-label"/>
+            <Label fx:id="clienteLabel" styleClass="subtitle-label" text=""/>
+
+            <TableView fx:id="tablaHistorial" prefHeight="380">
+                <columns>
+                    <TableColumn fx:id="colFecha" text="Fecha y Hora" prefWidth="200"/>
+                    <TableColumn fx:id="colTipo" text="Operación" prefWidth="200"/>
+                    <TableColumn fx:id="colMonto" text="Monto ($)" prefWidth="150"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <placeholder>
+                    <Label text="No hay movimientos registrados."/>
+                </placeholder>
+            </TableView>
+
+            <Label fx:id="resumenLabel" styleClass="subtitle-label" text="" wrapText="true"/>
+
+            <Button text="← Regresar al Menú"
+                    styleClass="menu-btn"
+                    onAction="#handleRegresar"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

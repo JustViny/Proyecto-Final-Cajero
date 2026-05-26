@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.proyecto_final_cajero.Controller.RecuperarController"
+      styleClass="root-container"
+      alignment="CENTER"
+      spacing="20">
+
+    <VBox styleClass="card" alignment="CENTER" spacing="16">
+
+        <Label text="🏦" styleClass="icon-label"/>
+        <Label text="Recuperar Cuenta" styleClass="title-label"/>
+        <Label text="Ingrese su nombre para consultar su número de cuenta"
+               styleClass="subtitle-label"
+               wrapText="true"
+               maxWidth="280"/>
+
+        <TextField fx:id="nombreField"
+                   promptText="Nombre completo"
+                   styleClass="pin-field"
+                   maxWidth="280"/>
+
+        <Label fx:id="mensajeLabel"
+               styleClass="error-label"
+               text=""
+               wrapText="true"
+               maxWidth="280"/>
+
+        <Button text="Buscar Cuenta"
+                styleClass="primary-btn"
+                onAction="#handleBuscar"
+                defaultButton="true"/>
+
+        <Button text="← Regresar al Login"
+                styleClass="menu-btn"
+                onAction="#handleRegresar"/>
+    </VBox>
+</VBox>

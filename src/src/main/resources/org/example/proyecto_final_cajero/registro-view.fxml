@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.proyecto_final_cajero.Controller.RegistroController"
+      styleClass="root-container"
+      alignment="CENTER"
+      spacing="20">
+
+    <VBox styleClass="card" alignment="CENTER" spacing="16">
+
+        <Label text="🏦" styleClass="icon-label"/>
+        <Label text="Crear Nueva Cuenta" styleClass="title-label"/>
+        <Label text="Complete los datos para registrarse" styleClass="subtitle-label"/>
+
+        <TextField fx:id="nombreField"
+                   promptText="Nombre completo"
+                   styleClass="pin-field"
+                   maxWidth="280"/>
+
+        <PasswordField fx:id="pinField"
+                       promptText="Ingrese su PIN (4 dígitos)"
+                       styleClass="pin-field"
+                       maxWidth="280"/>
+
+        <PasswordField fx:id="confirmarPinField"
+                       promptText="Confirme su PIN"
+                       styleClass="pin-field"
+                       maxWidth="280"/>
+
+        <Label fx:id="mensajeLabel"
+               styleClass="error-label"
+               text=""
+               wrapText="true"
+               maxWidth="280"/>
+
+        <Button text="Crear Cuenta"
+                styleClass="primary-btn"
+                onAction="#handleCrear"
+                defaultButton="true"/>
+
+        <Button text="← Regresar al Login"
+                styleClass="menu-btn"
+                onAction="#handleRegresar"/>
+    </VBox>
+</VBox>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.proyecto_final_cajero.Controller.TransaccionController"
+            fitToWidth="true"
+            fitToHeight="true"
+            style="-fx-background-color: linear-gradient(to bottom right, #EBF4FF, #F0F4F8);">
+
+    <VBox alignment="CENTER" spacing="16"
+          style="-fx-padding: 24px; -fx-background-color: transparent;">
+
+        <!-- Panel principal: operación -->
+        <VBox styleClass="card" alignment="CENTER" spacing="16" maxWidth="360">
+
+            <Label text="🏦" styleClass="icon-label"/>
+            <Label fx:id="tituloLabel" styleClass="title-label" text="Transacción"/>
+
+            <TextField fx:id="montoField"
+                       promptText="Ingrese monto"
+                       styleClass="pin-field"/>
+
+            <Label fx:id="resultadoLabel"
+                   styleClass="result-label"
+                   text=""
+                   wrapText="true"/>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="ejecutarBtn"
+                        text="Ejecutar"
+                        styleClass="primary-btn"
+                        onAction="#handleEjecutar"/>
+                <Button text="← Regresar"
+                        styleClass="secondary-btn"
+                        onAction="#handleRegresar"/>
+            </HBox>
+        </VBox>
+
+        <!-- Panel colapsable: gráfica -->
+        <VBox styleClass="card" maxWidth="360" spacing="8">
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label fx:id="chartTituloLabel"
+                       text="Mis movimientos"
+                       styleClass="subtitle-label"
+                       HBox.hgrow="ALWAYS"/>
+                <Button fx:id="toggleChartBtn"
+                        text="▼ Ver"
+                        styleClass="secondary-btn"
+                        onAction="#handleToggleChart"
+                        style="-fx-font-size: 11px; -fx-padding: 4px 10px;"/>
+            </HBox>
+
+            <PieChart fx:id="pieChart"
+                      animated="true"
+                      labelsVisible="false"
+                      prefHeight="200"
+                      managed="false"
+                      visible="false"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>
