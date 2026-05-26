@@ -1,7 +1,7 @@
 package org.example.proyecto_final_cajero.Model.DAO.Implementacion;
 
 import org.example.proyecto_final_cajero.Model.DAO.TransaccionDAO;
-import org.example.proyecto_final_cajero.Model.DAO.Util.MySQL_Conexion;
+import org.example.proyecto_final_cajero.Model.DAO.Util.Posgres_Conexion;
 import org.example.proyecto_final_cajero.Model.ModeloTransaccion;
 
 import java.sql.*;
@@ -17,7 +17,7 @@ public class TransaccionDAO_Impl implements TransaccionDAO {
     private final Connection conexion;
 
     public TransaccionDAO_Impl() {
-        this.conexion = MySQL_Conexion.getInstancia().getConexion();
+        this.conexion = Posgres_Conexion.getInstancia().getConexion();
     }
 
     /**

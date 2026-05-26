@@ -1,7 +1,7 @@
 package org.example.proyecto_final_cajero.Model.DAO.Implementacion;
 
 import org.example.proyecto_final_cajero.Model.DAO.ClienteDAO;
-import org.example.proyecto_final_cajero.Model.DAO.Util.MySQL_Conexion;
+import org.example.proyecto_final_cajero.Model.DAO.Util.Posgres_Conexion;
 import org.example.proyecto_final_cajero.Model.ModeloCliente;
 
 import java.sql.*;
@@ -16,7 +16,7 @@ public class ClienteDAO_Impl implements ClienteDAO {
     private final Connection conexion;
 
     public ClienteDAO_Impl() {
-        this.conexion = MySQL_Conexion.getInstancia().getConexion();
+        this.conexion = Posgres_Conexion.getInstancia().getConexion();
     }
 
     /**

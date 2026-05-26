@@ -8,16 +8,16 @@ import java.sql.SQLException;
  * Conecta el codigo con PostgreSQL
  */
 
-public class MySQL_Conexion {
+public class Posgres_Conexion {
 
-    private static MySQL_Conexion instancia;
+    private static Posgres_Conexion instancia;
     private Connection conexion;
 
     private static final String URL      = "jdbc:postgresql://localhost:5432/cajero";
     private static final String USUARIO  = "postgres";
     private static final String PASSWORD = "1234";
 
-    private MySQL_Conexion() {
+    private Posgres_Conexion() {
         try {
             conexion = DriverManager.getConnection(URL, USUARIO, PASSWORD);
         } catch (SQLException e) {
@@ -28,9 +28,9 @@ public class MySQL_Conexion {
     /**
      * instancia única.
      */
-    public static MySQL_Conexion getInstancia() {
+    public static Posgres_Conexion getInstancia() {
         if (instancia == null) {
-            instancia = new MySQL_Conexion();
+            instancia = new Posgres_Conexion();
         }
         return instancia;
     }

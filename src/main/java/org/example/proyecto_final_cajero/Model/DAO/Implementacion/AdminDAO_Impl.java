@@ -1,7 +1,7 @@
 package org.example.proyecto_final_cajero.Model.DAO.Implementacion;
 
 import org.example.proyecto_final_cajero.Model.DAO.AdminDAO;
-import org.example.proyecto_final_cajero.Model.DAO.Util.MySQL_Conexion;
+import org.example.proyecto_final_cajero.Model.DAO.Util.Posgres_Conexion;
 import org.example.proyecto_final_cajero.Model.ModeloAdmin;
 import org.example.proyecto_final_cajero.Model.ModeloCliente;
 
@@ -18,7 +18,7 @@ public class AdminDAO_Impl implements AdminDAO {
     private final Connection conexion;
 
     public AdminDAO_Impl() {
-        this.conexion = MySQL_Conexion.getInstancia().getConexion();
+        this.conexion = Posgres_Conexion.getInstancia().getConexion();
     }
 
     /**
